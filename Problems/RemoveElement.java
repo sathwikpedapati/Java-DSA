@@ -11,7 +11,7 @@ public class RemoveElement {
       System.out.println(TwoPointerApproach(two,v));
       int [] optimal={3,2,2,3};
       int value=3;
-        System.out.println(OptimalTwoPointerApproach(optimal,value));
+      System.out.println(OptimalTwoPointerApproach(optimal,value));
     }
     static int BruteForceApproach(int [] nums,int val){
         // Time Complexity is O(n) for ArrayList
