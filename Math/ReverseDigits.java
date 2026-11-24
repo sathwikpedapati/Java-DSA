@@ -6,6 +6,7 @@ public class ReverseDigits {
         int n = sc.nextInt();
         System.out.println(method(n));
         System.out.println(StringMethod(n));
+        System.out.println(OutofBound(n));
     }
     // O(log10N)
     // n-n/10-n/100-....-1
@@ -33,5 +34,20 @@ public class ReverseDigits {
         String reverse=new StringBuilder(s).reverse().toString();
         int revNum= Integer.parseInt(reverse);
         return isNegative ? -revNum:revNum;
+    }
+    static int OutofBound(int x){
+        // if reverse number goes out of the 2**-31 to 2**31 then return 0
+        // Time Complexity is O(nlogn)
+        // Space Complexity is O(1)
+        int revNum=0;
+        while(x!=0){
+            int last =x%10;
+            if(revNum>Integer.MAX_VALUE/10 || revNum<Integer.MIN_VALUE/10){
+                return  0;
+            }
+            revNum=revNum*10+last;
+            x=x/10;
+        }
+        return  revNum;
     }
 }
