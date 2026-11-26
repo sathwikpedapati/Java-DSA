@@ -12,6 +12,8 @@ public class Palindrome {
     // n-n/10-n/100-....-1
     // n/10**k=1
     // k=log10(n)
+    // Time Complexity is O(logn)
+    // Space Complexity is O(1)
     static boolean method(int num){
       int r=0;
       int temp=num;

@@ -26,9 +26,11 @@ public class Factors {
         ArrayList <Integer> a =new ArrayList<>();
         for(int i=1;i<=(int)Math.sqrt(num);i++){
             if(num%i==0){
-                a.add(i);
-                if(i!=num/i){
-                 a.add(num/i);
+                if(i*i==num){
+                    a.add(i);
+                }else{
+                    a.add(i);
+                    a.add(num/i);
                 }
             }
         }

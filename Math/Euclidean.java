@@ -7,6 +7,9 @@ public class Euclidean{
         int b=sc.nextInt();
         result(a, b);   
     }
+    // Time Complexity is O(log(min(a,b))
+    // Space Complexity is O(1)
+    // Formula is a=bq+r
     static void result(int m,int n){
         while(n!=0){
             int temp=m;

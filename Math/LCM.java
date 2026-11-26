@@ -5,9 +5,12 @@ public class LCM {
         Scanner sc = new Scanner(System.in);
         int a=sc.nextInt();
         int b=sc.nextInt();
-        System.out.println(method(a, b));
+        System.out.println(Bruteforce(a, b));
+        System.out.println(Optimal(a,b));
     }
-    static int method(int m,int n){
+    // Time Complexity is O(log(min(a,b)))
+    // Space Complexity is O(1)
+    static int Optimal(int m,int n){
         int k =Math.min(m, n);
         int gcd=1;
         for(int i=2;i<=k;i++){
@@ -16,5 +19,16 @@ public class LCM {
             }
         }
         return (m*n)/gcd;
+    }
+    // Time Complexity is O(min(a,b))
+    // Space Complexity is O(1)
+    static  int Bruteforce(int m,int n){
+        int large =Math.max(m,n);
+        int small=Math.min(m,n);
+        int res=large;
+        while((res % small) != 0){
+            res+=large;
+        }
+        return res;
     }
 }
