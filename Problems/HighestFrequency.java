@@ -28,7 +28,8 @@ public class HighestFrequency {
         return  res;
     }
     static  int Better(int [] nums){
-        // 
+        // Time Complexity is O(nlogn)  for O(nlogn) for sorting and O(n) for subsquence
+        // Space Complexity is O(1)
         int start =0;
         int maxFreq=0;
         int res=nums[0];
@@ -49,6 +50,8 @@ public class HighestFrequency {
         return  res;
     }
     static  int Optimal (int [] nums){
+        // Time Complexity is O(n)
+        // Space Complexity is O(k) for Hashmap Storage
         int maxFreq=0;
         int res=nums[0];
         HashMap<Integer,Integer> a= new HashMap<>();

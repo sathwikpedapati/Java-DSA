@@ -1,10 +1,11 @@
 import java.util.HashMap;
-
+import java.util.*;
 public class SecondHighestFrequency {
     public static void main(String [] args) {
         int [] nums={1, 2, 2, 3, 3, 3};
         // Here Finding the second most  frequent element having the same frequency then find out lowest one
         System.out.println(BruteForce(nums));
+        System.out.println(Better(nums));
         System.out.println(Hashing(nums));
     }
     static int BruteForce(int [] nums){
@@ -43,7 +44,50 @@ public class SecondHighestFrequency {
         }
         return  secondmaxElement;
     }
+    static  int Better(int [] nums){
+        // Time Complexity is O(nlogn) and o(nlogn) for Sorting and O(n) for subsquence
+        // Space Complexity is O(1)
+        Arrays.sort(nums);
+//        System.out.println(Arrays.toString(nums));
+        int maxElement =-1;
+        int secondmaxElement =-1;
+        int maxFreq=0;
+        int secondmaxFreq=0;
+        int start=0;
+        while(start<nums.length){
+            int end=start;
+            while(end<nums.length && nums[start]==nums[end]){
+                end++;
+            }
+            int currElement =nums[start];
+            int currFreq=end-start;
+            if(currFreq>maxFreq){
+                secondmaxElement=maxElement;
+                secondmaxFreq=maxFreq;
+                maxFreq=currFreq;
+                maxElement=currElement;
+            }
+            else if(currFreq==maxFreq){
+                maxElement=Math.min(currElement,maxElement);
+            }
+            else if(currFreq<maxFreq && currFreq>secondmaxFreq){
+                secondmaxFreq=currFreq;
+                secondmaxElement=currElement;
+            }
+            else if(currFreq== secondmaxFreq){
+                secondmaxElement=Math.min(secondmaxElement,currElement);
+            }
+            start=end;
+        }
+//        System.out.println("Max Freq"+" "+maxFreq);
+//        System.out.println("Second Max Freq"+" "+secondmaxFreq);
+//        System.out.println("Second Element"+" "+secondmaxElement);
+//        System.out.println("Max Element"+" "+maxElement);
+        return secondmaxElement;
+    }
     static  int Hashing(int [] nums){
+        // Time Complexity is O(n)
+        // Space Complexity is O(k) for Hashmap Storage
         HashMap<Integer,Integer> a = new HashMap<>();
         for(int n:nums){
             a.put(n,a.getOrDefault(n,0)+1);
